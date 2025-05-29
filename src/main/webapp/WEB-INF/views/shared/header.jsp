@@ -4,7 +4,6 @@
     <div class="container">
         <div class="logo-container">
             <%-- Updated image source to an online placeholder with "HIP" for the logo --%>
-            <img src="https://placehold.co/150x50/004080/white?text=HIP&font=montserrat" alt="Health Insurance Portal Logo" class="logo">
             <a href="${pageContext.request.contextPath}/home" class="portal-name">Health Insurance Portal</a>
         </div>
         <nav class="main-nav">
