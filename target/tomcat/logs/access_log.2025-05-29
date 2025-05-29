@@ -45,3 +45,15 @@
 0:0:0:0:0:0:0:1 - - [29/May/2025:18:47:29 -0500] "GET /health-insurance/js/script.js HTTP/1.1" 404 5 http-bio-8080-exec-2 1
 0:0:0:0:0:0:0:1 - - [29/May/2025:18:47:34 -0500] "GET /health-insurance/home HTTP/1.1" 200 5266 http-bio-8080-exec-2 3
 0:0:0:0:0:0:0:1 - - [29/May/2025:18:47:34 -0500] "GET /health-insurance/js/script.js HTTP/1.1" 404 5 http-bio-8080-exec-2 2
+0:0:0:0:0:0:0:1 - - [29/May/2025:18:47:42 -0500] "GET /health-insurance/home HTTP/1.1" 200 5340 http-bio-8080-exec-2 30
+0:0:0:0:0:0:0:1 - - [29/May/2025:18:47:42 -0500] "GET /health-insurance/js/script.js HTTP/1.1" 404 5 http-bio-8080-exec-2 0
+0:0:0:0:0:0:0:1 - - [29/May/2025:18:48:39 -0500] "GET /health-insurance/home HTTP/1.1" 200 5201 http-bio-8080-exec-2 37
+0:0:0:0:0:0:0:1 - - [29/May/2025:18:48:39 -0500] "GET /health-insurance/css/styles.css HTTP/1.1" 304 - http-bio-8080-exec-2 1
+0:0:0:0:0:0:0:1 - - [29/May/2025:18:48:39 -0500] "GET /health-insurance/js/script.js HTTP/1.1" 404 5 http-bio-8080-exec-6 1
+0:0:0:0:0:0:0:1 - - [29/May/2025:18:48:42 -0500] "GET /health-insurance/home HTTP/1.1" 200 5201 http-bio-8080-exec-6 3
+0:0:0:0:0:0:0:1 - - [29/May/2025:18:48:42 -0500] "GET /health-insurance/js/script.js HTTP/1.1" 404 5 http-bio-8080-exec-6 1
+0:0:0:0:0:0:0:1 - - [29/May/2025:18:48:49 -0500] "GET /health-insurance/user/profile HTTP/1.1" 200 5737 http-bio-8080-exec-6 3
+0:0:0:0:0:0:0:1 - - [29/May/2025:18:48:49 -0500] "GET /health-insurance/js/script.js HTTP/1.1" 404 5 http-bio-8080-exec-6 0
+0:0:0:0:0:0:0:1 - - [29/May/2025:18:48:52 -0500] "GET /health-insurance/user/edit-profile HTTP/1.1" 404 5 http-bio-8080-exec-6 0
+0:0:0:0:0:0:0:1 - - [29/May/2025:18:48:53 -0500] "GET /health-insurance/user/edit-profile HTTP/1.1" 404 5 http-bio-8080-exec-6 0
+0:0:0:0:0:0:0:1 - - [29/May/2025:18:49:01 -0500] "GET /health-insurance/user/change-password HTTP/1.1" 404 5 http-bio-8080-exec-6 1

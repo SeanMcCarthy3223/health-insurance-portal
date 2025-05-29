@@ -2997,3 +2997,252 @@ MERGE INTO policies (id, policy_number, user_id, policy_type, coverage_level, pr
 2025-05-29 18:43:04.606 [http-bio-8080-exec-3] INFO  com.healthinsurance.controller.HomeServlet - Forwarding request to /WEB-INF/views/home.jsp
 2025-05-29 18:43:04.606 [http-bio-8080-exec-3] DEBUG com.healthinsurance.controller.HomeServlet - Successfully forwarded to home.jsp
 2025-05-29 18:43:04.606 [http-bio-8080-exec-3] INFO  com.healthinsurance.filter.LoggingFilter - Response [2626852f-f3ff-4561-9e84-2fc86d374f7b]: Completed in 2 ms
+2025-05-29 18:43:24.364 [localhost-startStop-1] INFO  com.healthinsurance.listener.ApplicationListener - Initializing application
+2025-05-29 18:43:24.367 [localhost-startStop-1] INFO  com.healthinsurance.util.DatabaseUtil - Initializing database connection pool with URL: jdbc:h2:~/healthinsurance;AUTO_SERVER=TRUE
+2025-05-29 18:43:24.382 [localhost-startStop-1] INFO  com.healthinsurance.util.DatabaseUtil - Database connection pool initialized successfully
+2025-05-29 18:43:24.382 [localhost-startStop-1] INFO  com.healthinsurance.listener.ApplicationListener - Database connection pool initialized
+2025-05-29 18:43:24.383 [localhost-startStop-1] INFO  com.healthinsurance.util.DatabaseSchemaUtil - Initializing database schema
+2025-05-29 18:43:29.544 [localhost-startStop-1] DEBUG com.healthinsurance.util.DatabaseSchemaUtil - Creating database tables
+2025-05-29 18:43:29.546 [localhost-startStop-1] DEBUG com.healthinsurance.util.DatabaseSchemaUtil - Users table created or already exists.
+2025-05-29 18:43:29.546 [localhost-startStop-1] DEBUG com.healthinsurance.util.DatabaseSchemaUtil - Policies table created or already exists.
+2025-05-29 18:43:29.546 [localhost-startStop-1] DEBUG com.healthinsurance.util.DatabaseSchemaUtil - Claims table created or already exists.
+2025-05-29 18:43:29.547 [localhost-startStop-1] DEBUG com.healthinsurance.util.DatabaseSchemaUtil - Beneficiaries table created or already exists.
+2025-05-29 18:43:29.547 [localhost-startStop-1] DEBUG com.healthinsurance.util.DatabaseSchemaUtil - Payments table created or already exists.
+2025-05-29 18:43:29.547 [localhost-startStop-1] DEBUG com.healthinsurance.util.DatabaseSchemaUtil - Inserting initial data
+2025-05-29 18:43:29.652 [localhost-startStop-1] DEBUG com.healthinsurance.util.DatabaseSchemaUtil - Admin user merged.
+2025-05-29 18:43:29.652 [localhost-startStop-1] DEBUG com.healthinsurance.util.DatabaseSchemaUtil - Demo user merged.
+2025-05-29 18:43:29.653 [localhost-startStop-1] ERROR com.healthinsurance.util.DatabaseSchemaUtil - Error initializing database schema: 
+org.h2.jdbc.JdbcSQLIntegrityConstraintViolationException: Unique index or primary key violation: "PRIMARY KEY ON PUBLIC.POLICIES(ID) ( /* key:0 */ 1, 'POL-20250101-12345', 2, 'MEDICARE', 'STANDARD', 250.00, 1000.00, 1000000.00, DATE '2025-01-01', DATE '2025-12-31', 'ACTIVE', TIMESTAMP '2025-05-29 18:20:00.683', TIMESTAMP '2025-05-29 18:20:00.683')"; SQL statement:
+MERGE INTO policies (id, policy_number, user_id, policy_type, coverage_level, premium_amount, deductible_amount, coverage_limit, start_date, end_date, status, created_at, updated_at) KEY(policy_number) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) [23505-214]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:508) ~[h2-2.1.214.jar:2.1.214]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:477) ~[h2-2.1.214.jar:2.1.214]
+	at org.h2.message.DbException.get(DbException.java:223) ~[h2-2.1.214.jar:2.1.214]
+	at org.h2.message.DbException.get(DbException.java:199) ~[h2-2.1.214.jar:2.1.214]
+	at org.h2.mvstore.db.MVPrimaryIndex.add(MVPrimaryIndex.java:120) ~[h2-2.1.214.jar:2.1.214]
+	at org.h2.mvstore.db.MVTable.addRow(MVTable.java:519) ~[h2-2.1.214.jar:2.1.214]
+	at org.h2.command.dml.Merge.merge(Merge.java:186) ~[h2-2.1.214.jar:2.1.214]
+	at org.h2.command.dml.Merge.update(Merge.java:109) ~[h2-2.1.214.jar:2.1.214]
+	at org.h2.command.dml.DataChangeStatement.update(DataChangeStatement.java:74) ~[h2-2.1.214.jar:2.1.214]
+	at org.h2.command.CommandContainer.update(CommandContainer.java:169) ~[h2-2.1.214.jar:2.1.214]
+	at org.h2.command.Command.executeUpdate(Command.java:252) ~[h2-2.1.214.jar:2.1.214]
+	at org.h2.jdbc.JdbcPreparedStatement.executeUpdateInternal(JdbcPreparedStatement.java:209) ~[h2-2.1.214.jar:2.1.214]
+	at org.h2.jdbc.JdbcPreparedStatement.executeUpdate(JdbcPreparedStatement.java:169) ~[h2-2.1.214.jar:2.1.214]
+	at org.apache.commons.dbcp2.DelegatingPreparedStatement.executeUpdate(DelegatingPreparedStatement.java:136) ~[commons-dbcp2-2.9.0.jar:2.9.0]
+	at org.apache.commons.dbcp2.DelegatingPreparedStatement.executeUpdate(DelegatingPreparedStatement.java:136) ~[commons-dbcp2-2.9.0.jar:2.9.0]
+	at com.healthinsurance.util.DatabaseSchemaUtil.insertInitialData(DatabaseSchemaUtil.java:230) ~[classes/:?]
+	at com.healthinsurance.util.DatabaseSchemaUtil.initializeSchema(DatabaseSchemaUtil.java:42) [classes/:?]
+	at com.healthinsurance.listener.ApplicationListener.contextInitialized(ApplicationListener.java:36) [classes/:?]
+	at org.apache.catalina.core.StandardContext.listenerStart(StandardContext.java:4939) [tomcat-embed-core-7.0.47.jar:7.0.47]
+	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:5434) [tomcat-embed-core-7.0.47.jar:7.0.47]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:150) [tomcat-embed-core-7.0.47.jar:7.0.47]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1559) [tomcat-embed-core-7.0.47.jar:7.0.47]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1549) [tomcat-embed-core-7.0.47.jar:7.0.47]
+	at java.util.concurrent.FutureTask.run(FutureTask.java:266) [?:1.8.0_442-442]
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149) [?:1.8.0_442-442]
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624) [?:1.8.0_442-442]
+	at java.lang.Thread.run(Thread.java:750) [?:1.8.0_442-442]
+2025-05-29 18:43:29.656 [localhost-startStop-1] INFO  com.healthinsurance.listener.ApplicationListener - Database schema initialized
+2025-05-29 18:43:29.658 [localhost-startStop-1] DEBUG com.healthinsurance.filter.AuthenticationFilter - Initializing AuthenticationFilter
+2025-05-29 18:43:29.658 [localhost-startStop-1] DEBUG com.healthinsurance.filter.LoggingFilter - Initializing LoggingFilter
+2025-05-29 18:43:36.318 [http-bio-8080-exec-1] DEBUG com.healthinsurance.controller.HomeServlet - HomeServlet initialized with UserService.
+2025-05-29 18:43:36.321 [http-bio-8080-exec-1] INFO  com.healthinsurance.filter.LoggingFilter - Request [23c4fafc-4e08-47a9-bfd1-69bf2642ed48]: GET /health-insurance/home from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:43:36.322 [http-bio-8080-exec-1] INFO  com.healthinsurance.controller.HomeServlet - HomeServlet: doGet method invoked. Request URI: /health-insurance/home
+2025-05-29 18:43:36.322 [http-bio-8080-exec-1] DEBUG com.healthinsurance.controller.HomeServlet - No user found in session or session is null.
+2025-05-29 18:43:36.322 [http-bio-8080-exec-1] INFO  com.healthinsurance.controller.HomeServlet - Forwarding request to /WEB-INF/views/home.jsp
+2025-05-29 18:43:36.594 [http-bio-8080-exec-1] DEBUG com.healthinsurance.listener.SessionListener - Session created: 8E7067732369630903460A9BF1AC51AA
+2025-05-29 18:43:36.669 [http-bio-8080-exec-1] DEBUG com.healthinsurance.controller.HomeServlet - Successfully forwarded to home.jsp
+2025-05-29 18:43:36.669 [http-bio-8080-exec-1] INFO  com.healthinsurance.filter.LoggingFilter - Response [23c4fafc-4e08-47a9-bfd1-69bf2642ed48]: Completed in 348 ms
+2025-05-29 18:43:36.681 [http-bio-8080-exec-3] INFO  com.healthinsurance.filter.LoggingFilter - Request [5f0b9a2c-9921-4a1b-88a9-7bf427bfe02b]: GET /health-insurance/css/styles.css from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:43:36.682 [http-bio-8080-exec-3] INFO  com.healthinsurance.filter.LoggingFilter - Response [5f0b9a2c-9921-4a1b-88a9-7bf427bfe02b]: Completed in 1 ms
+2025-05-29 18:43:36.687 [http-bio-8080-exec-4] INFO  com.healthinsurance.filter.LoggingFilter - Request [ceb3e783-f9de-4968-97df-1107664b514c]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:43:36.687 [http-bio-8080-exec-4] INFO  com.healthinsurance.filter.LoggingFilter - Response [ceb3e783-f9de-4968-97df-1107664b514c]: Completed in 0 ms
+2025-05-29 18:43:39.196 [http-bio-8080-exec-5] INFO  com.healthinsurance.filter.LoggingFilter - Request [ab54e9d4-41a9-451c-bab3-f684a9ed67e7]: GET /health-insurance/home from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:43:39.196 [http-bio-8080-exec-5] INFO  com.healthinsurance.controller.HomeServlet - HomeServlet: doGet method invoked. Request URI: /health-insurance/home
+2025-05-29 18:43:39.196 [http-bio-8080-exec-5] DEBUG com.healthinsurance.controller.HomeServlet - No user found in session or session is null.
+2025-05-29 18:43:39.196 [http-bio-8080-exec-5] INFO  com.healthinsurance.controller.HomeServlet - Forwarding request to /WEB-INF/views/home.jsp
+2025-05-29 18:43:39.197 [http-bio-8080-exec-5] DEBUG com.healthinsurance.controller.HomeServlet - Successfully forwarded to home.jsp
+2025-05-29 18:43:39.197 [http-bio-8080-exec-5] INFO  com.healthinsurance.filter.LoggingFilter - Response [ab54e9d4-41a9-451c-bab3-f684a9ed67e7]: Completed in 1 ms
+2025-05-29 18:43:39.206 [http-bio-8080-exec-6] INFO  com.healthinsurance.filter.LoggingFilter - Request [110cbdca-07c9-4b6e-8783-f1ac446fbf78]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:43:39.208 [http-bio-8080-exec-6] INFO  com.healthinsurance.filter.LoggingFilter - Response [110cbdca-07c9-4b6e-8783-f1ac446fbf78]: Completed in 0 ms
+2025-05-29 18:43:42.069 [http-bio-8080-exec-7] INFO  com.healthinsurance.filter.LoggingFilter - Request [ec72879f-a7a6-4fec-98f1-8fc01ba7e950]: GET /health-insurance/home from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:43:42.069 [http-bio-8080-exec-7] INFO  com.healthinsurance.controller.HomeServlet - HomeServlet: doGet method invoked. Request URI: /health-insurance/home
+2025-05-29 18:43:42.069 [http-bio-8080-exec-7] DEBUG com.healthinsurance.controller.HomeServlet - No user found in session or session is null.
+2025-05-29 18:43:42.069 [http-bio-8080-exec-7] INFO  com.healthinsurance.controller.HomeServlet - Forwarding request to /WEB-INF/views/home.jsp
+2025-05-29 18:43:42.072 [http-bio-8080-exec-7] DEBUG com.healthinsurance.controller.HomeServlet - Successfully forwarded to home.jsp
+2025-05-29 18:43:42.072 [http-bio-8080-exec-7] INFO  com.healthinsurance.filter.LoggingFilter - Response [ec72879f-a7a6-4fec-98f1-8fc01ba7e950]: Completed in 3 ms
+2025-05-29 18:43:42.079 [http-bio-8080-exec-8] INFO  com.healthinsurance.filter.LoggingFilter - Request [6a9fdd68-1b90-49e6-97be-3aa86e4aac0a]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:43:42.079 [http-bio-8080-exec-8] INFO  com.healthinsurance.filter.LoggingFilter - Response [6a9fdd68-1b90-49e6-97be-3aa86e4aac0a]: Completed in 0 ms
+2025-05-29 18:43:43.239 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Request [6248e566-9ec4-4bb4-992f-b42a7bca9378]: GET /health-insurance/login from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:43:43.239 [http-bio-8080-exec-9] DEBUG com.healthinsurance.controller.auth.LoginServlet - LoginServlet: doGet
+2025-05-29 18:43:43.278 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Response [6248e566-9ec4-4bb4-992f-b42a7bca9378]: Completed in 39 ms
+2025-05-29 18:43:43.293 [http-bio-8080-exec-10] INFO  com.healthinsurance.filter.LoggingFilter - Request [fb41e4d1-c7e5-4b2b-b2e0-587a3137bcc7]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:43:43.293 [http-bio-8080-exec-10] INFO  com.healthinsurance.filter.LoggingFilter - Response [fb41e4d1-c7e5-4b2b-b2e0-587a3137bcc7]: Completed in 0 ms
+2025-05-29 18:43:50.010 [http-bio-8080-exec-10] INFO  com.healthinsurance.filter.LoggingFilter - Request [030dd6db-c65c-4e08-bcad-4a956de5e03b]: POST /health-insurance/login from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:43:50.010 [http-bio-8080-exec-10] DEBUG com.healthinsurance.controller.auth.LoginServlet - LoginServlet: doPost
+2025-05-29 18:43:50.010 [http-bio-8080-exec-10] DEBUG com.healthinsurance.service.impl.UserServiceImpl - Authenticating user: test
+2025-05-29 18:43:50.067 [http-bio-8080-exec-10] INFO  com.healthinsurance.service.impl.UserServiceImpl - User authenticated successfully: test
+2025-05-29 18:43:50.067 [http-bio-8080-exec-10] INFO  com.healthinsurance.controller.auth.LoginServlet - User authenticated successfully: test
+2025-05-29 18:43:50.067 [http-bio-8080-exec-10] INFO  com.healthinsurance.filter.LoggingFilter - Response [030dd6db-c65c-4e08-bcad-4a956de5e03b]: Completed in 57 ms
+2025-05-29 18:43:50.073 [http-bio-8080-exec-10] DEBUG com.healthinsurance.filter.AuthenticationFilter - AuthenticationFilter: Filtering request to /health-insurance/user/profile
+2025-05-29 18:43:50.073 [http-bio-8080-exec-10] INFO  com.healthinsurance.filter.LoggingFilter - Request [e1e058d5-0424-47df-8d5d-840d7d818c92]: GET /health-insurance/user/profile from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:43:50.073 [http-bio-8080-exec-10] DEBUG com.healthinsurance.controller.user.UserProfileServlet - UserProfileServlet: doGet
+2025-05-29 18:43:50.073 [http-bio-8080-exec-10] DEBUG com.healthinsurance.service.impl.PolicyServiceImpl - Finding policies by user ID: 3
+2025-05-29 18:43:50.075 [http-bio-8080-exec-10] DEBUG com.healthinsurance.service.impl.ClaimServiceImpl - Finding claims by user ID: 3
+2025-05-29 18:43:50.112 [http-bio-8080-exec-10] INFO  com.healthinsurance.filter.LoggingFilter - Response [e1e058d5-0424-47df-8d5d-840d7d818c92]: Completed in 39 ms
+2025-05-29 18:43:50.128 [http-bio-8080-exec-10] INFO  com.healthinsurance.filter.LoggingFilter - Request [a87651ae-23eb-4166-b594-66129fc3cf94]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:43:50.129 [http-bio-8080-exec-10] INFO  com.healthinsurance.filter.LoggingFilter - Response [a87651ae-23eb-4166-b594-66129fc3cf94]: Completed in 1 ms
+2025-05-29 18:43:54.485 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Request [9dae495f-104f-4655-9a81-0c64df484b25]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:43:54.487 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Response [9dae495f-104f-4655-9a81-0c64df484b25]: Completed in 0 ms
+2025-05-29 18:43:55.989 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Request [2e7f57f7-3c5e-4306-8404-2f169c7d1df7]: GET /health-insurance/home from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:43:55.991 [http-bio-8080-exec-2] INFO  com.healthinsurance.controller.HomeServlet - HomeServlet: doGet method invoked. Request URI: /health-insurance/home
+2025-05-29 18:43:55.991 [http-bio-8080-exec-2] DEBUG com.healthinsurance.controller.HomeServlet - User found in session: test
+2025-05-29 18:43:55.991 [http-bio-8080-exec-2] INFO  com.healthinsurance.controller.HomeServlet - Forwarding request to /WEB-INF/views/home.jsp
+2025-05-29 18:43:55.992 [http-bio-8080-exec-2] DEBUG com.healthinsurance.controller.HomeServlet - Successfully forwarded to home.jsp
+2025-05-29 18:43:55.992 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Response [2e7f57f7-3c5e-4306-8404-2f169c7d1df7]: Completed in 1 ms
+2025-05-29 18:43:56.000 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Request [c9f24eac-59f9-4e4c-a59f-18bf1763fd28]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:43:56.000 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Response [c9f24eac-59f9-4e4c-a59f-18bf1763fd28]: Completed in 0 ms
+2025-05-29 18:43:58.096 [http-bio-8080-exec-2] DEBUG com.healthinsurance.filter.AuthenticationFilter - AuthenticationFilter: Filtering request to /health-insurance/user/profile
+2025-05-29 18:43:58.096 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Request [480c5549-0a38-4ab6-9894-1e021dd943b2]: GET /health-insurance/user/profile from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:43:58.096 [http-bio-8080-exec-2] DEBUG com.healthinsurance.controller.user.UserProfileServlet - UserProfileServlet: doGet
+2025-05-29 18:43:58.096 [http-bio-8080-exec-2] DEBUG com.healthinsurance.service.impl.PolicyServiceImpl - Finding policies by user ID: 3
+2025-05-29 18:43:58.096 [http-bio-8080-exec-2] DEBUG com.healthinsurance.service.impl.ClaimServiceImpl - Finding claims by user ID: 3
+2025-05-29 18:43:58.099 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Response [480c5549-0a38-4ab6-9894-1e021dd943b2]: Completed in 3 ms
+2025-05-29 18:43:58.110 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Request [be77bf0b-b8c3-47c6-945f-85d843065665]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:43:58.110 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Response [be77bf0b-b8c3-47c6-945f-85d843065665]: Completed in 0 ms
+2025-05-29 18:43:59.064 [http-bio-8080-exec-7] INFO  com.healthinsurance.filter.LoggingFilter - Request [b036f20c-f2fa-46cd-bda7-cdf0e3dd0330]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:43:59.064 [http-bio-8080-exec-7] INFO  com.healthinsurance.filter.LoggingFilter - Response [b036f20c-f2fa-46cd-bda7-cdf0e3dd0330]: Completed in 0 ms
+2025-05-29 18:44:02.116 [http-bio-8080-exec-7] DEBUG com.healthinsurance.filter.AuthenticationFilter - AuthenticationFilter: Filtering request to /health-insurance/user/profile
+2025-05-29 18:44:02.116 [http-bio-8080-exec-7] INFO  com.healthinsurance.filter.LoggingFilter - Request [44a251a6-1ed7-4b98-bc6f-276c05ff1309]: GET /health-insurance/user/profile from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:44:02.116 [http-bio-8080-exec-7] DEBUG com.healthinsurance.controller.user.UserProfileServlet - UserProfileServlet: doGet
+2025-05-29 18:44:02.116 [http-bio-8080-exec-7] DEBUG com.healthinsurance.service.impl.PolicyServiceImpl - Finding policies by user ID: 3
+2025-05-29 18:44:02.118 [http-bio-8080-exec-7] DEBUG com.healthinsurance.service.impl.ClaimServiceImpl - Finding claims by user ID: 3
+2025-05-29 18:44:02.118 [http-bio-8080-exec-7] INFO  com.healthinsurance.filter.LoggingFilter - Response [44a251a6-1ed7-4b98-bc6f-276c05ff1309]: Completed in 2 ms
+2025-05-29 18:44:02.128 [http-bio-8080-exec-7] INFO  com.healthinsurance.filter.LoggingFilter - Request [38dd0c61-8b5c-474f-87bc-a373ab099f4b]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:44:02.128 [http-bio-8080-exec-7] INFO  com.healthinsurance.filter.LoggingFilter - Response [38dd0c61-8b5c-474f-87bc-a373ab099f4b]: Completed in 0 ms
+2025-05-29 18:45:35.794 [http-bio-8080-exec-9] DEBUG com.healthinsurance.filter.AuthenticationFilter - AuthenticationFilter: Filtering request to /health-insurance/user/profile
+2025-05-29 18:45:35.794 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Request [605f7f89-c2aa-482b-9546-8e26ae304f37]: GET /health-insurance/user/profile from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:45:35.794 [http-bio-8080-exec-9] DEBUG com.healthinsurance.controller.user.UserProfileServlet - UserProfileServlet: doGet
+2025-05-29 18:45:35.794 [http-bio-8080-exec-9] DEBUG com.healthinsurance.service.impl.PolicyServiceImpl - Finding policies by user ID: 3
+2025-05-29 18:45:35.794 [http-bio-8080-exec-9] DEBUG com.healthinsurance.service.impl.ClaimServiceImpl - Finding claims by user ID: 3
+2025-05-29 18:45:35.832 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Response [605f7f89-c2aa-482b-9546-8e26ae304f37]: Completed in 38 ms
+2025-05-29 18:45:35.841 [http-bio-8080-exec-1] INFO  com.healthinsurance.filter.LoggingFilter - Request [35f25754-ebc7-4b38-9c6d-a675b6cc0f53]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:45:35.841 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Request [cfa4f0a6-35ca-4a21-bed5-7f38cf3c5918]: GET /health-insurance/css/styles.css from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:45:35.842 [http-bio-8080-exec-1] INFO  com.healthinsurance.filter.LoggingFilter - Response [35f25754-ebc7-4b38-9c6d-a675b6cc0f53]: Completed in 1 ms
+2025-05-29 18:45:35.842 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Response [cfa4f0a6-35ca-4a21-bed5-7f38cf3c5918]: Completed in 0 ms
+2025-05-29 18:45:37.126 [http-bio-8080-exec-9] DEBUG com.healthinsurance.filter.AuthenticationFilter - AuthenticationFilter: Filtering request to /health-insurance/user/profile
+2025-05-29 18:45:37.126 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Request [5a3c0a35-4a9a-44dc-82a8-e4b49ba48755]: GET /health-insurance/user/profile from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:45:37.126 [http-bio-8080-exec-9] DEBUG com.healthinsurance.controller.user.UserProfileServlet - UserProfileServlet: doGet
+2025-05-29 18:45:37.126 [http-bio-8080-exec-9] DEBUG com.healthinsurance.service.impl.PolicyServiceImpl - Finding policies by user ID: 3
+2025-05-29 18:45:37.126 [http-bio-8080-exec-9] DEBUG com.healthinsurance.service.impl.ClaimServiceImpl - Finding claims by user ID: 3
+2025-05-29 18:45:37.126 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Response [5a3c0a35-4a9a-44dc-82a8-e4b49ba48755]: Completed in 0 ms
+2025-05-29 18:45:37.136 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Request [e4c72d03-4ecf-44d3-b682-266e41d74fbf]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:45:37.136 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Response [e4c72d03-4ecf-44d3-b682-266e41d74fbf]: Completed in 0 ms
+2025-05-29 18:45:37.742 [http-bio-8080-exec-9] DEBUG com.healthinsurance.filter.AuthenticationFilter - AuthenticationFilter: Filtering request to /health-insurance/user/profile
+2025-05-29 18:45:37.742 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Request [e2528f39-c617-44cc-9c36-8bfdf3bc1080]: GET /health-insurance/user/profile from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:45:37.742 [http-bio-8080-exec-9] DEBUG com.healthinsurance.controller.user.UserProfileServlet - UserProfileServlet: doGet
+2025-05-29 18:45:37.742 [http-bio-8080-exec-9] DEBUG com.healthinsurance.service.impl.PolicyServiceImpl - Finding policies by user ID: 3
+2025-05-29 18:45:37.742 [http-bio-8080-exec-9] DEBUG com.healthinsurance.service.impl.ClaimServiceImpl - Finding claims by user ID: 3
+2025-05-29 18:45:37.742 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Response [e2528f39-c617-44cc-9c36-8bfdf3bc1080]: Completed in 0 ms
+2025-05-29 18:45:37.751 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Request [15bac647-998c-4013-8de6-1f1d25ba56c9]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:45:37.751 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Response [15bac647-998c-4013-8de6-1f1d25ba56c9]: Completed in 0 ms
+2025-05-29 18:45:38.150 [http-bio-8080-exec-9] DEBUG com.healthinsurance.filter.AuthenticationFilter - AuthenticationFilter: Filtering request to /health-insurance/user/profile
+2025-05-29 18:45:38.150 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Request [59bdf2b2-ca05-4598-9c75-c8c1a08e1c9f]: GET /health-insurance/user/profile from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:45:38.150 [http-bio-8080-exec-9] DEBUG com.healthinsurance.controller.user.UserProfileServlet - UserProfileServlet: doGet
+2025-05-29 18:45:38.150 [http-bio-8080-exec-9] DEBUG com.healthinsurance.service.impl.PolicyServiceImpl - Finding policies by user ID: 3
+2025-05-29 18:45:38.150 [http-bio-8080-exec-9] DEBUG com.healthinsurance.service.impl.ClaimServiceImpl - Finding claims by user ID: 3
+2025-05-29 18:45:38.152 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Response [59bdf2b2-ca05-4598-9c75-c8c1a08e1c9f]: Completed in 2 ms
+2025-05-29 18:45:38.158 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Request [bf395357-6dad-48e4-bdbd-6930c6589e26]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:45:38.158 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Response [bf395357-6dad-48e4-bdbd-6930c6589e26]: Completed in 0 ms
+2025-05-29 18:45:40.961 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Request [d80f2caf-1d53-490b-9a6d-0653a1ca751b]: GET /health-insurance/home from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:45:40.962 [http-bio-8080-exec-9] INFO  com.healthinsurance.controller.HomeServlet - HomeServlet: doGet method invoked. Request URI: /health-insurance/home
+2025-05-29 18:45:40.962 [http-bio-8080-exec-9] DEBUG com.healthinsurance.controller.HomeServlet - User found in session: test
+2025-05-29 18:45:40.962 [http-bio-8080-exec-9] INFO  com.healthinsurance.controller.HomeServlet - Forwarding request to /WEB-INF/views/home.jsp
+2025-05-29 18:45:40.964 [http-bio-8080-exec-9] DEBUG com.healthinsurance.controller.HomeServlet - Successfully forwarded to home.jsp
+2025-05-29 18:45:40.964 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Response [d80f2caf-1d53-490b-9a6d-0653a1ca751b]: Completed in 2 ms
+2025-05-29 18:45:40.975 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Request [9c6f2c9d-acf5-48dc-9bb3-097c4b3ca0d4]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:45:40.977 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Response [9c6f2c9d-acf5-48dc-9bb3-097c4b3ca0d4]: Completed in 2 ms
+2025-05-29 18:45:42.336 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Request [7db25a42-8b87-4f04-b056-6a593f91aa18]: GET /health-insurance/home from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:45:42.336 [http-bio-8080-exec-9] INFO  com.healthinsurance.controller.HomeServlet - HomeServlet: doGet method invoked. Request URI: /health-insurance/home
+2025-05-29 18:45:42.336 [http-bio-8080-exec-9] DEBUG com.healthinsurance.controller.HomeServlet - User found in session: test
+2025-05-29 18:45:42.336 [http-bio-8080-exec-9] INFO  com.healthinsurance.controller.HomeServlet - Forwarding request to /WEB-INF/views/home.jsp
+2025-05-29 18:45:42.336 [http-bio-8080-exec-9] DEBUG com.healthinsurance.controller.HomeServlet - Successfully forwarded to home.jsp
+2025-05-29 18:45:42.336 [http-bio-8080-exec-9] INFO  com.healthinsurance.filter.LoggingFilter - Response [7db25a42-8b87-4f04-b056-6a593f91aa18]: Completed in 0 ms
+2025-05-29 18:45:42.344 [http-bio-8080-exec-10] INFO  com.healthinsurance.filter.LoggingFilter - Request [8bc4c9af-cbd0-4670-9bd6-e9296875a117]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:45:42.344 [http-bio-8080-exec-10] INFO  com.healthinsurance.filter.LoggingFilter - Response [8bc4c9af-cbd0-4670-9bd6-e9296875a117]: Completed in 0 ms
+2025-05-29 18:45:58.855 [http-bio-8080-exec-10] INFO  com.healthinsurance.filter.LoggingFilter - Request [4e97480e-134e-41e6-b1d8-078dd1f63d39]: GET /health-insurance/home from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:45:58.855 [http-bio-8080-exec-10] INFO  com.healthinsurance.controller.HomeServlet - HomeServlet: doGet method invoked. Request URI: /health-insurance/home
+2025-05-29 18:45:58.855 [http-bio-8080-exec-10] DEBUG com.healthinsurance.controller.HomeServlet - User found in session: test
+2025-05-29 18:45:58.855 [http-bio-8080-exec-10] INFO  com.healthinsurance.controller.HomeServlet - Forwarding request to /WEB-INF/views/home.jsp
+2025-05-29 18:45:58.881 [http-bio-8080-exec-10] DEBUG com.healthinsurance.controller.HomeServlet - Successfully forwarded to home.jsp
+2025-05-29 18:45:58.881 [http-bio-8080-exec-10] INFO  com.healthinsurance.filter.LoggingFilter - Response [4e97480e-134e-41e6-b1d8-078dd1f63d39]: Completed in 26 ms
+2025-05-29 18:45:58.889 [http-bio-8080-exec-10] INFO  com.healthinsurance.filter.LoggingFilter - Request [585dea64-0924-4ae3-b8aa-d9386b31cc71]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:45:58.889 [http-bio-8080-exec-10] INFO  com.healthinsurance.filter.LoggingFilter - Response [585dea64-0924-4ae3-b8aa-d9386b31cc71]: Completed in 0 ms
+2025-05-29 18:47:23.730 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Request [34aa154c-2078-4e1e-8bd9-88dde5795a5f]: GET /health-insurance/home from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:47:23.730 [http-bio-8080-exec-2] INFO  com.healthinsurance.controller.HomeServlet - HomeServlet: doGet method invoked. Request URI: /health-insurance/home
+2025-05-29 18:47:23.730 [http-bio-8080-exec-2] DEBUG com.healthinsurance.controller.HomeServlet - User found in session: test
+2025-05-29 18:47:23.730 [http-bio-8080-exec-2] INFO  com.healthinsurance.controller.HomeServlet - Forwarding request to /WEB-INF/views/home.jsp
+2025-05-29 18:47:23.764 [http-bio-8080-exec-2] DEBUG com.healthinsurance.controller.HomeServlet - Successfully forwarded to home.jsp
+2025-05-29 18:47:23.766 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Response [34aa154c-2078-4e1e-8bd9-88dde5795a5f]: Completed in 36 ms
+2025-05-29 18:47:23.774 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Request [1c6da84b-1138-4e83-8578-70d7c7f49c4e]: GET /health-insurance/css/styles.css from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:47:23.774 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Response [1c6da84b-1138-4e83-8578-70d7c7f49c4e]: Completed in 0 ms
+2025-05-29 18:47:23.776 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Request [dee50475-3b4c-4768-b780-40826a30b372]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:47:23.776 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Response [dee50475-3b4c-4768-b780-40826a30b372]: Completed in 0 ms
+2025-05-29 18:47:29.105 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Request [efe09f97-d6a7-46c8-b5f1-49f08e7caeb5]: GET /health-insurance/home from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:47:29.106 [http-bio-8080-exec-2] INFO  com.healthinsurance.controller.HomeServlet - HomeServlet: doGet method invoked. Request URI: /health-insurance/home
+2025-05-29 18:47:29.106 [http-bio-8080-exec-2] DEBUG com.healthinsurance.controller.HomeServlet - User found in session: test
+2025-05-29 18:47:29.106 [http-bio-8080-exec-2] INFO  com.healthinsurance.controller.HomeServlet - Forwarding request to /WEB-INF/views/home.jsp
+2025-05-29 18:47:29.108 [http-bio-8080-exec-2] DEBUG com.healthinsurance.controller.HomeServlet - Successfully forwarded to home.jsp
+2025-05-29 18:47:29.108 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Response [efe09f97-d6a7-46c8-b5f1-49f08e7caeb5]: Completed in 2 ms
+2025-05-29 18:47:29.120 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Request [ad37dcf6-f29c-4676-ad1b-2783046f916c]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:47:29.120 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Response [ad37dcf6-f29c-4676-ad1b-2783046f916c]: Completed in 0 ms
+2025-05-29 18:47:34.468 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Request [a03d1b18-143a-48da-a72f-036716ada145]: GET /health-insurance/home from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:47:34.468 [http-bio-8080-exec-2] INFO  com.healthinsurance.controller.HomeServlet - HomeServlet: doGet method invoked. Request URI: /health-insurance/home
+2025-05-29 18:47:34.468 [http-bio-8080-exec-2] DEBUG com.healthinsurance.controller.HomeServlet - User found in session: test
+2025-05-29 18:47:34.468 [http-bio-8080-exec-2] INFO  com.healthinsurance.controller.HomeServlet - Forwarding request to /WEB-INF/views/home.jsp
+2025-05-29 18:47:34.470 [http-bio-8080-exec-2] DEBUG com.healthinsurance.controller.HomeServlet - Successfully forwarded to home.jsp
+2025-05-29 18:47:34.470 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Response [a03d1b18-143a-48da-a72f-036716ada145]: Completed in 2 ms
+2025-05-29 18:47:34.482 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Request [65971c48-155c-466f-969b-095e4208b0da]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:47:34.482 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Response [65971c48-155c-466f-969b-095e4208b0da]: Completed in 0 ms
+2025-05-29 18:47:42.337 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Request [37f7fa8e-bfd9-47a6-8193-4dde82f6be25]: GET /health-insurance/home from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:47:42.338 [http-bio-8080-exec-2] INFO  com.healthinsurance.controller.HomeServlet - HomeServlet: doGet method invoked. Request URI: /health-insurance/home
+2025-05-29 18:47:42.338 [http-bio-8080-exec-2] DEBUG com.healthinsurance.controller.HomeServlet - User found in session: test
+2025-05-29 18:47:42.338 [http-bio-8080-exec-2] INFO  com.healthinsurance.controller.HomeServlet - Forwarding request to /WEB-INF/views/home.jsp
+2025-05-29 18:47:42.366 [http-bio-8080-exec-2] DEBUG com.healthinsurance.controller.HomeServlet - Successfully forwarded to home.jsp
+2025-05-29 18:47:42.366 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Response [37f7fa8e-bfd9-47a6-8193-4dde82f6be25]: Completed in 28 ms
+2025-05-29 18:47:42.374 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Request [4a7cb6ab-4eab-4ee0-b8bf-a1a901ad2b3e]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:47:42.374 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Response [4a7cb6ab-4eab-4ee0-b8bf-a1a901ad2b3e]: Completed in 0 ms
+2025-05-29 18:48:39.261 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Request [241c4dc3-d7b4-40d6-ac1f-a5430007eae1]: GET /health-insurance/home from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:48:39.261 [http-bio-8080-exec-2] INFO  com.healthinsurance.controller.HomeServlet - HomeServlet: doGet method invoked. Request URI: /health-insurance/home
+2025-05-29 18:48:39.261 [http-bio-8080-exec-2] DEBUG com.healthinsurance.controller.HomeServlet - User found in session: test
+2025-05-29 18:48:39.261 [http-bio-8080-exec-2] INFO  com.healthinsurance.controller.HomeServlet - Forwarding request to /WEB-INF/views/home.jsp
+2025-05-29 18:48:39.297 [http-bio-8080-exec-2] DEBUG com.healthinsurance.controller.HomeServlet - Successfully forwarded to home.jsp
+2025-05-29 18:48:39.297 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Response [241c4dc3-d7b4-40d6-ac1f-a5430007eae1]: Completed in 36 ms
+2025-05-29 18:48:39.305 [http-bio-8080-exec-6] INFO  com.healthinsurance.filter.LoggingFilter - Request [4ee14552-c541-4fab-8bd6-c93f9def642d]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:48:39.305 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Request [884b7920-ddce-4c09-b322-f848c2762c5d]: GET /health-insurance/css/styles.css from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:48:39.305 [http-bio-8080-exec-6] INFO  com.healthinsurance.filter.LoggingFilter - Response [4ee14552-c541-4fab-8bd6-c93f9def642d]: Completed in 0 ms
+2025-05-29 18:48:39.305 [http-bio-8080-exec-2] INFO  com.healthinsurance.filter.LoggingFilter - Response [884b7920-ddce-4c09-b322-f848c2762c5d]: Completed in 0 ms
+2025-05-29 18:48:42.476 [http-bio-8080-exec-6] INFO  com.healthinsurance.filter.LoggingFilter - Request [f3b8827e-b3b7-4178-a388-d31290bdfe45]: GET /health-insurance/home from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:48:42.476 [http-bio-8080-exec-6] INFO  com.healthinsurance.controller.HomeServlet - HomeServlet: doGet method invoked. Request URI: /health-insurance/home
+2025-05-29 18:48:42.476 [http-bio-8080-exec-6] DEBUG com.healthinsurance.controller.HomeServlet - User found in session: test
+2025-05-29 18:48:42.476 [http-bio-8080-exec-6] INFO  com.healthinsurance.controller.HomeServlet - Forwarding request to /WEB-INF/views/home.jsp
+2025-05-29 18:48:42.476 [http-bio-8080-exec-6] DEBUG com.healthinsurance.controller.HomeServlet - Successfully forwarded to home.jsp
+2025-05-29 18:48:42.478 [http-bio-8080-exec-6] INFO  com.healthinsurance.filter.LoggingFilter - Response [f3b8827e-b3b7-4178-a388-d31290bdfe45]: Completed in 0 ms
+2025-05-29 18:48:42.492 [http-bio-8080-exec-6] INFO  com.healthinsurance.filter.LoggingFilter - Request [0dab47b1-f296-497c-927a-4336beca4ae5]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:48:42.492 [http-bio-8080-exec-6] INFO  com.healthinsurance.filter.LoggingFilter - Response [0dab47b1-f296-497c-927a-4336beca4ae5]: Completed in 0 ms
+2025-05-29 18:48:49.541 [http-bio-8080-exec-6] DEBUG com.healthinsurance.filter.AuthenticationFilter - AuthenticationFilter: Filtering request to /health-insurance/user/profile
+2025-05-29 18:48:49.541 [http-bio-8080-exec-6] INFO  com.healthinsurance.filter.LoggingFilter - Request [5f441a6a-dae9-4e6f-9491-a404b0c1a739]: GET /health-insurance/user/profile from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:48:49.541 [http-bio-8080-exec-6] DEBUG com.healthinsurance.controller.user.UserProfileServlet - UserProfileServlet: doGet
+2025-05-29 18:48:49.541 [http-bio-8080-exec-6] DEBUG com.healthinsurance.service.impl.PolicyServiceImpl - Finding policies by user ID: 3
+2025-05-29 18:48:49.543 [http-bio-8080-exec-6] DEBUG com.healthinsurance.service.impl.ClaimServiceImpl - Finding claims by user ID: 3
+2025-05-29 18:48:49.544 [http-bio-8080-exec-6] INFO  com.healthinsurance.filter.LoggingFilter - Response [5f441a6a-dae9-4e6f-9491-a404b0c1a739]: Completed in 3 ms
+2025-05-29 18:48:49.552 [http-bio-8080-exec-6] INFO  com.healthinsurance.filter.LoggingFilter - Request [a86a9fb0-812d-444b-8e4f-fa51f58a1b92]: GET /health-insurance/js/script.js from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:48:49.552 [http-bio-8080-exec-6] INFO  com.healthinsurance.filter.LoggingFilter - Response [a86a9fb0-812d-444b-8e4f-fa51f58a1b92]: Completed in 0 ms
+2025-05-29 18:48:52.342 [http-bio-8080-exec-6] DEBUG com.healthinsurance.filter.AuthenticationFilter - AuthenticationFilter: Filtering request to /health-insurance/user/edit-profile
+2025-05-29 18:48:52.342 [http-bio-8080-exec-6] INFO  com.healthinsurance.filter.LoggingFilter - Request [fa346a25-2d9a-4fa7-a488-94b9ca4a8529]: GET /health-insurance/user/edit-profile from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:48:52.342 [http-bio-8080-exec-6] INFO  com.healthinsurance.filter.LoggingFilter - Response [fa346a25-2d9a-4fa7-a488-94b9ca4a8529]: Completed in 0 ms
+2025-05-29 18:48:53.735 [http-bio-8080-exec-6] DEBUG com.healthinsurance.filter.AuthenticationFilter - AuthenticationFilter: Filtering request to /health-insurance/user/edit-profile
+2025-05-29 18:48:53.735 [http-bio-8080-exec-6] INFO  com.healthinsurance.filter.LoggingFilter - Request [6c1fc5d5-a7e5-4ba2-8fd6-b9d69a64139d]: GET /health-insurance/user/edit-profile from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:48:53.735 [http-bio-8080-exec-6] INFO  com.healthinsurance.filter.LoggingFilter - Response [6c1fc5d5-a7e5-4ba2-8fd6-b9d69a64139d]: Completed in 0 ms
+2025-05-29 18:49:01.478 [http-bio-8080-exec-6] DEBUG com.healthinsurance.filter.AuthenticationFilter - AuthenticationFilter: Filtering request to /health-insurance/user/change-password
+2025-05-29 18:49:01.478 [http-bio-8080-exec-6] INFO  com.healthinsurance.filter.LoggingFilter - Request [db0a07b4-8b67-428b-b68a-283522636068]: GET /health-insurance/user/change-password from 0:0:0:0:0:0:0:1 (Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36)
+2025-05-29 18:49:01.478 [http-bio-8080-exec-6] INFO  com.healthinsurance.filter.LoggingFilter - Response [db0a07b4-8b67-428b-b68a-283522636068]: Completed in 0 ms
