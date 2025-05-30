@@ -1,75 +1,71 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Health Insurance Portal - Admin Dashboard</title>
+    <title>Admin Dashboard - Health Insurance Portal</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles.css">
 </head>
 <body>
-    <div class="container">
         <jsp:include page="/WEB-INF/views/shared/header.jsp" />
         
-        <div class="main-content">
-            <div class="admin-dashboard">
-                <h2>Admin Dashboard</h2>
+    <main class="container">
+        <h1>Admin Dashboard</h1>
                 
+        <!-- Dashboard Statistics -->
                 <div class="dashboard-stats">
                     <div class="stat-card">
-                        <div class="stat-value">${totalUsers}</div>
-                        <div class="stat-label">Total Users</div>
+                <h3>Total Users</h3>
+                <p>${totalUsers}</p>
                     </div>
-                    
                     <div class="stat-card">
-                        <div class="stat-value">${customerUsers}</div>
-                        <div class="stat-label">Customers</div>
+                <h3>Customers</h3>
+                <p>${customerUsers}</p>
                     </div>
-                    
                     <div class="stat-card">
-                        <div class="stat-value">${agentUsers}</div>
-                        <div class="stat-label">Agents</div>
+                <h3>Agents</h3>
+                <p>${agentUsers}</p>
                     </div>
-                    
                     <div class="stat-card">
-                        <div class="stat-value">${adminUsers}</div>
-                        <div class="stat-label">Administrators</div>
+                <h3>Administrators</h3>
+                <p>${adminUsers}</p>
                     </div>
                 </div>
                 
+        <!-- Admin Actions -->
                 <div class="admin-actions">
-                    <h3>Administrative Actions</h3>
-                    <div class="action-buttons">
-                        <a href="${pageContext.request.contextPath}/admin/users" class="btn btn-primary">Manage Users</a>
-                        <a href="${pageContext.request.contextPath}/admin/policies" class="btn btn-primary">Manage Policies</a>
-                        <a href="${pageContext.request.contextPath}/admin/claims" class="btn btn-primary">Manage Claims</a>
-                    </div>
+            <h2>Administrative Actions</h2>
+            <ul>
+                <li><a href="${pageContext.request.contextPath}/admin/users">Manage Users</a></li>
+                <li><a href="${pageContext.request.contextPath}/admin/policies">Manage Policies</a></li>
+                <li><a href="${pageContext.request.contextPath}/admin/claims">Manage Claims</a></li>
+            </ul>
                 </div>
                 
-                <div class="admin-section">
-                    <h3>System Information</h3>
-                    <table class="admin-table">
-                        <tr>
-                            <th>Server Time:</th>
-                            <td>${serverTime}</td>
+        <!-- System Information -->
+        <div class="profile-container">
+            <h2>System Information</h2>
+            <table class="content-table">
+                <tbody>
+                    <tr>
+                        <td><strong>Server Time:</strong></td>
+                        <td>${serverTime}</td>
                         </tr>
                         <tr>
-                            <th>Java Version:</th>
-                            <td>${javaVersion}</td>
+                        <td><strong>Java Version:</strong></td>
+                        <td>${javaVersion}</td>
                         </tr>
-                        <tr>
-                            <th>Database Status:</th>
-                            <td>${databaseStatus}</td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-        </div>
-        
-        <jsp:include page="/WEB-INF/views/shared/footer.jsp" />
+                    <tr>
+                        <td><strong>Database Status:</strong></td>
+                        <td>${databaseStatus}</td>
+                    </tr>
+                </tbody>
+            </table>
     </div>
+    </main>
     
-    <script src="${pageContext.request.contextPath}/js/script.js"></script>
+    <jsp:include page="/WEB-INF/views/shared/footer.jsp" />
 </body>
 </html>

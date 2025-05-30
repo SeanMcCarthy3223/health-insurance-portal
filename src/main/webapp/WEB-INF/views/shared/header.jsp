@@ -8,14 +8,14 @@
         </div>
         <nav class="main-nav">
             <ul>
-                <li><a href="${pageContext.request.contextPath}/home" class="${param.activePage == 'home' ? 'active' : ''}">Home</a></li>
+                <li><a href="${pageContext.request.contextPath}/home" class="${activePage == 'home' ? 'active' : ''}">Home</a></li>
                 <c:choose>
                     <c:when test="${not empty user}">
                         <%-- Logged-in user navigation --%>
-                        <li><a href="${pageContext.request.contextPath}/policy/list" class="${param.activePage == 'policies' ? 'active' : ''}">My Policies</a></li>
-                        <li><a href="${pageContext.request.contextPath}/claim/list" class="${param.activePage == 'claims' ? 'active' : ''}">My Claims</a></li>
+                        <li><a href="${pageContext.request.contextPath}/policy/list" class="${activePage == 'policies' ? 'active' : ''}">My Policies</a></li>
+                        <li><a href="${pageContext.request.contextPath}/claim/list" class="${activePage == 'claims' ? 'active' : ''}">My Claims</a></li>
                         <c:if test="${user.role eq 'ADMIN'}">
-                            <li><a href="${pageContext.request.contextPath}/admin/dashboard" class="${param.activePage == 'admin' ? 'active' : ''}">Admin Dashboard</a></li>
+                            <li><a href="${pageContext.request.contextPath}/admin/dashboard" class="${activePage == 'admin' ? 'active' : ''}">Admin Dashboard</a></li>
                         </c:if>
                         <li class="user-menu">
                             <span class="user-menu-name">${user.firstName} ${user.lastName} &#9662;</span>

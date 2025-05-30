@@ -1,41 +1,44 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Health Insurance Portal - Login</title>
+    <title>Login - Health Insurance Portal</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles.css">
 </head>
 <body>
-    <div class="container">
         <jsp:include page="/WEB-INF/views/shared/header.jsp" />
         
-        <div class="main-content">
-            <div class="auth-container">
+    <main class="container">
+        <div class="form-container">
                 <h2>Login to Your Account</h2>
                 
+            <!-- Display error messages if any -->
                 <c:if test="${not empty error}">
-                    <div class="error-message">
-                        <p>${error}</p>
+                <div class="alert alert-danger">
+                    ${error}
+                    <span class="alert-close-text">&times;</span>
                     </div>
                 </c:if>
                 
+            <!-- Display success messages if any -->
                 <c:if test="${not empty message}">
-                    <div class="success-message">
-                        <p>${message}</p>
+                <div class="alert alert-success">
+                    ${message}
+                    <span class="alert-close-text">&times;</span>
                     </div>
                 </c:if>
                 
-                <form action="${pageContext.request.contextPath}/login" method="post" class="auth-form">
+            <form action="${pageContext.request.contextPath}/login" method="post">
                     <div class="form-group">
-                        <label for="username">Username</label>
+                    <label for="username">Username:</label>
                         <input type="text" id="username" name="username" required>
                     </div>
                     
                     <div class="form-group">
-                        <label for="password">Password</label>
+                    <label for="password">Password:</label>
                         <input type="password" id="password" name="password" required>
                     </div>
                     
@@ -44,15 +47,12 @@
                     </div>
                 </form>
                 
-                <div class="auth-links">
-                    <p>Don't have an account? <a href="${pageContext.request.contextPath}/register">Register</a></p>
-                </div>
+            <p style="text-align: center; margin-top: 20px;">
+                Don't have an account? <a href="${pageContext.request.contextPath}/register">Register here</a>
+            </p>
             </div>
-        </div>
-        
-        <jsp:include page="/WEB-INF/views/shared/footer.jsp" />
-    </div>
+    </main>
     
-    <script src="${pageContext.request.contextPath}/js/script.js"></script>
+    <jsp:include page="/WEB-INF/views/shared/footer.jsp" />
 </body>
 </html>
